@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MASENO UNIVERSITY COMPUTER TECHNOLOGY WEBSITE</title>
+
+  <!-- ===== Embedded CSS (all styles in one file) ===== -->
+  <style>
+    :root{
+      --accent: #0af316; /* dark slate */
+      --accent-2: #ffcc00; /* highlight */
+      --bg: #f80e0e;
+      --card: hsl(118, 83%, 39%);
+      --muted: #6a0ac4;
+    }
+
+    *{box-sizing: border-box}
+    body{
+      margin:0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: #111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    header{
+      background:var(--accent);
+      color:rgb(8, 240, 39);
+      padding:1rem 1.5rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      position:sticky;
+      top:0;
+      z-index:20;
+    }
+
+    .brand{
+      display:flex;
+      gap:.8rem;
+      align-items:center;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.1rem;
+      letter-spacing:.4px;
+    }
+    nav a{
+      color:rgba(218, 16, 26, 0.92);
+      text-decoration:none;
+      margin-left:1rem;
+      font-weight:600;
+      font-style: oblique;
+    }
+    nav a.btn{
+      background:var(--accent-2);
+      color:var(--accent);
+      padding:.45rem .7rem;
+      border-radius:8px;
+      margin-left: .8rem;
+      text-decoration:none;
+    }
+
+    main{
+      max-width:1100px;
+      margin:2rem auto;
+      padding:0 1rem;
+    }
+
+    .hero{
+      display:grid;
+      gap:1rem;
+      place-items:center;
+      text-align:center;
+      padding:2.2rem;
+      background:linear-gradient(180deg, rgba(236, 154, 3, 0.9), rgba(211, 7, 34, 0.95));
+      border-radius:10px;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+    }
+    .hero h2{margin:0;font-size:1.6rem}
+    .hero p{margin:.6rem 0;color:var(--muted)}
+
+    .controls{
+      margin-top:1rem;
+      display:flex;
+      gap:.6rem;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .controls button{
+      padding:.6rem 1rem;
+      border-radius:8px;
+      border:none;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:1rem;
+      margin-top:1.6rem;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:10px;
+      padding:1rem;
+      box-shadow: 0 4px 10px rgba(2,6,23,0.04);
+      min-height:120px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .card h3{margin:.2rem 0}
+    .card p{margin:0;color:var(--muted);font-size:.95rem}
+    .card a{
+      margin-top: .8rem;
+      display:inline-block;
+      text-decoration:none;
+      color:var(--accent);
+      font-weight:700;
+    }
+
+    footer{
+      margin:2.4rem auto 4rem;
+      text-align:center;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    /* admin box */
+    .admin-box{
+      margin-top:1rem;
+      background:#fffbe6;
+      border:1px solid #fff1b8;
+      padding:0.9rem;
+      border-radius:8px;
+      color:#1a007a;
+      font-weight:600;
+      font-weight: bold;
+    }
+
+    /* small responsive */
+    @media (max-width:420px){
+      .hero{padding:1.2rem}
+      header{padding:.8rem}
+      .brand h1{font-size:1rem}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <rect width="24" height="24" rx="6" fill="white"></rect>
+        <path d="M6 8h12v2H6zM6 12h8v2H6z" fill="#1f2937"></path>
+      </svg>
+      <div>
+        <h1>MASENO UNIVERSITY COMPUTER TECHNOLOGY WEBSITE</h1>
+        <small style="color: #1909f7;">Admin: NJOROGE</small>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <!-- Admin link points to PHP login page (requires PHP server) -->
+      <a class="btn" href="login.php">Admin</a>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <section class="hero" aria-labelledby="welcome">
+      <h2 id="welcome"> INTROVERTS E-LEARNING PLATFORM</h2>
+      <p>Your online hub for: Electronics, Electrical, Math, Programming and Communication skills.</p>
+
+      <div class="controls">
+        <button id="startBtn">Get Started</button>
+        <button id="refreshFiles">Refresh Files</button>
+      </div>
+
+      <div class="admin-box" id="adminNote" style="display:block; max-width:820px;">
+        <div>
+          Only the admin (NJOROGE) can upload PDFs & other files. Click <strong>Admin</strong> in the header to login (requires PHP backend).
+        </div>
+      </div>
+    </section>
+
+    <!--COURSES-->
+    <section id="courses" style="margin-top:1.6rem;">
+      <h2 style="margin:0 0 .6rem 0;">Course Units</h2>
+      <div class="grid" id="coursesGrid">
+        <!-- Each card below includes a sample file link. Replace filenames with your uploads. -->
+        <div class="card">
+          <div>
+            <h3>CIR 103 - Electrical Principles I</h3>
+            <p>Notes and lecture slides for Electrical Principles I.</p>
+          </div>
+          <div>
+            <a class="file-link" href="uploads/CIR103-notes.pdf" target="_blank">Download Notes</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>CCT 123 - Electronics I</h3>
+            <p>Basic electronics theory and lab guides.</p>
+          </div>
+          <div>
+            <a class="file-link" href="uploads/CCT123-electronics.pdf" target="_blank">Download Notes</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>CCT 119 - Engineering Drawing I</h3>
+            <p>Drawing techniques and sample exercises.</p>
+          </div>
+          <div>
+            <a class="file-link" href="uploads/CCT119-drawing" target="_blank">Download Notes</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>MAS 103 - Intro to Probability Theory</h3>
+            <p>Lecture notes, worked examples and past papers.</p>
+          </div>
+          <div>
+            <a class="file-link" href="uploads/MAS103-probability.pdf" target="_blank">Download Notes</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>AEN 105 - Communication Skills</h3>
+            <p>Guides to speaking, writing and presentation.</p>
+          </div>
+          <div>
+            <a class="file-link" href="uploads/AEN105-communication.pdf" target="_blank">Download Notes</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>CCS 121 - Intro to Programming I</h3>
+            <p>Programming fundamentals and exercises.</p>
+          </div>
+          <div>
+            <a class="file-link" href="uploads/CCS121-programming.pdf" target="_blank">Download Notes</a>
+          </div>
+        </div>
+               <div class="card">
+          <div>
+            <h3>CCT 109 - Engineering Maths 1 & 2</h3>
+            <p>Learn about calculus and and Analytic Geometry.</p>
+          </div>
+          <div>
+            <a class="file-link" href="uploads/CCT 109 - Engineering Maths 1 & 2.pdf" target="_blank">Download Notes</a>
+          </div>
+          <div class="card">
+
+          <div>
+            <h3>CCS 117 - Fundamentals of Computing</h3>
+            <p>Programming fundamentals and exercises.</p>
+          </div>
+          <div>
+            <a class="file-link" href="uploads/CCS 117 - Fundamentals of Computing.pdf" target="_blank">Download Notes</a>
+          </div>
+        </div>
+
+         <div class="card">
+          <div></div>
+            <h3>CCS 119 - Engineering Drawing</h3>
+            <p>Its all about Axonometric & Orthographic projection By Sir Nyabundi.</p>
+          </div>
+          <div>
+            <a class="file-link" href="uploads/CCS 119 - Engineering Drawing.pdf" target="_blank">Download Notes</a>
+          </div>
+        </div>
+
+
+        <!-- Add more cards as needed -->
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="margin-top:1.6rem;">
+      <h2>About</h2>
+      <p style="max-width:820px;color:#374151;">
+        MASENO UNIVERSITY COMPUTER TECHNOLOGY WEBSITE is a lightweight learning portal for technical courses. Files (PDFs,Videos,etc) will be uploaded by the admin and placed in the <code>uploads/</code> folder so students can download them.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:1.6rem;">
+      <h2>Contact</h2>
+      <p style="max-width:820px;color:#0bf044;">
+        For admin access or support, contact the site administrator: <strong>Njoroge</strong>.
+      </p>CONTACT: 0759196665 (SAF) 
+    </section>EMAIL : njorogereuben388@gmail.com
+
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> MASENO UNIVERSITY COMPUTER TECHNOLOGY WEBSITE— Admin: Njoroge
+  </footer>
+
+  <!-- ===== Embedded JavaScript (all behavior in one file) ===== -->
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // simple UI actions
+    document.getElementById('startBtn').addEventListener('click', function(){
+      alert('Welcome, Njoroge! Use the Admin button in the header to upload files (requires PHP backend).');
+    });
+
+    // Try to "refresh" file links info by checking presence (non-blocking).
+    // This will attempt to HEAD-request each sample file and hide link if not found.
+    async function checkFiles() {
+      const links = document.querySelectorAll('.file-link');
+      for (const a of links) {
+        const url = a.getAttribute('href');
+        try {
+          // use fetch with HEAD if supported; fallback to GET for some servers.
+          const resp = await fetch(url, { method: 'HEAD' });
+          if (!resp.ok) {
+            a.style.opacity = 0.45;
+            a.textContent = 'File not available';
+            a.removeAttribute('href');
+          } else {
+            // file exists
+            a.style.opacity = 1;
+          }
+        } catch (e) {
+          // network error or blocked by CORS — don't break; just mark uncertain
+          a.style.opacity = 0.85;
+        }
+      }
+    }
+
+    document.getElementById('refreshFiles').addEventListener('click', function(){
+      checkFiles();
+      alert('Checked file links (if your server supports HEAD requests).');
+    });
+
+    // run initial check (non-blocking)
+    // Note: when viewing as file:// in browser, fetch to uploads/ might be blocked; use a server.
+    if (location.protocol.startsWith('http')) {
+      checkFiles();
+    }
+  </script>
+</body>
+</html>
+
+
+
